@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Widgets</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f6fa;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Left half (empty but responsive) */
+    .left {
+      flex: 1;
+      background-color: transparent;
+    }
+
+    /* Right half with widgets */
+    .right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      gap: 30px;
+    }
+
+    .widget {
+      width: 100%;
+      max-width: 450px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    /* Tabs Widget */
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #eee;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 0;
+      cursor: pointer;
+      font-weight: 600;
+      color: #666;
+      transition: color 0.3s, border-bottom 0.3s;
+    }
+
+    .tab.active {
+      color: #1e90ff;
+      border-bottom: 3px solid #1e90ff;
+    }
+
+    .tab-content {
+      display: none;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Gallery Widget */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .add-btn {
+      margin-top: 15px;
+      display: inline-block;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #0077ff;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .right {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="left"></div>
+
+  <div class="right">
+    <!-- Tabs Widget -->
+    <div class="widget">
+      <div class="tabs">
+        <div class="tab active" data-tab="about">About Me</div>
+        <div class="tab" data-tab="experience">Experiences</div>
+        <div class="tab" data-tab="recommended">Recommended</div>
+      </div>
+
+      <div class="tab-content active" id="about">
+        Hello! I'm <strong>Dave</strong>, your sales rep here from Salesforce. I've been working at this awesome company for 3 years now.<br><br>
+        I was born and raised in Albany, NY & have been living in Santa Carla for the past 10 years with my wife Tiffany and my 4-year-old twin daughters — Emma and Ella. Both are just starting school so my calendar is usually blocked between 9–10 AM.
+      </div>
+
+      <div class="tab-content" id="experience">
+        <ul>
+          <li>3 years at Salesforce as Sales Representative</li>
+          <li>5 years at IBM as Account Manager</li>
+          <li>Certified CRM Expert and Communication Specialist</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="recommended">
+        <p>"Dave is one of the most dedicated professionals I've had the pleasure to work with. His attention to client needs and passion for helping others is unmatched."</p>
+        <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=100&h=100&fit=crop" alt="Recommendation 1" style="border-radius:50%;width:80px;height:80px;">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop" alt="Recommendation 2" style="border-radius:50%;width:80px;height:80px;margin-left:10px;">
+      </div>
+    </div>
+
+    <!-- Gallery Widget -->
+    <div class="widget">
+      <h3>Gallery</h3>
+      <div class="gallery" id="gallery">
+        <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=400" alt="Sample1">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400" alt="Sample2">
+      </div>
+      <button class="add-btn" id="addImage">+ ADD IMAGE</button>
+    </div>
+  </div>
+
+  <script>
+    // Tab functionality
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Gallery Add Image functionality
+    document.getElementById('addImage').addEventListener('click', () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const img = document.createElement('img');
+          img.src = event.target.result;
+          document.getElementById('gallery').prepend(img);
+        }
+        reader.readAsDataURL(file);
+      }
+      input.click();
+    });
+  </script>
+</body>
+</html>
